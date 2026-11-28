@@ -22,8 +22,8 @@
 ************************************************************************************************************************
 */
 
-#ifndef PROTOCOL_H
-#define PROTOCOL_H
+#ifndef  MOD_HOST_COMMANDS_H
+#define  MOD_HOST_COMMANDS_H
 
 
 /*
@@ -32,8 +32,6 @@
 ************************************************************************************************************************
 */
 
-#include "utils.h"
-#include "socket.h"
 
 /*
 ************************************************************************************************************************
@@ -48,19 +46,68 @@
 ************************************************************************************************************************
 */
 
-#define PROTOCOL_MAX_COMMANDS       128
+/* Socket definitions */
+#define SOCKET_DEFAULT_PORT     5555
+#define SOCKET_MSG_BUFFER_SIZE  1024
 
-// error messages configuration
-#define MESSAGE_COMMAND_NOT_FOUND   "not found"
-#define MESSAGE_MANY_ARGUMENTS      "many arguments"
-#define MESSAGE_FEW_ARGUMENTS       "few arguments"
-#define MESSAGE_INVALID_ARGUMENT    "invalid argument"
+/* Protocol commands definition */
+/* The trailing "..." makes the client-name argument OPTIONAL: a 3-token "add <uri> <id>"
+   still matches (protocol_parse() treats a shorter-than-template message ending exactly
+   where "..." starts as satisfied), so a caller that never sends a 4th token is unaffected.
+   A caller that does send one gets it forwarded to effects_add() as the requested JACK
+   client name. */
+#define EFFECT_ADD           "add %s %i ..."
+#define EFFECT_REMOVE        "remove %i"
+#define EFFECT_PRESET_LOAD   "preset_load %i %s"
+#define EFFECT_PRESET_SAVE   "preset_save %i %s %s %s"
+#define EFFECT_PRESET_SHOW   "preset_show %s"
+#define EFFECT_CONNECT       "connect %s %s"
+#define EFFECT_DISCONNECT    "disconnect %s %s"
+#define EFFECT_BYPASS        "bypass %i %i"
+#define EFFECT_PARAM_SET     "param_set %i %s %s"
+#define EFFECT_PARAM_GET     "param_get %i %s"
+#define EFFECT_PARAM_MON     "param_monitor %i %s %s %f"
+#define EFFECT_PATCH_GET     "patch_get %i %s"
+#define EFFECT_PATCH_SET     "patch_set %i %s %s"
+#define EFFECT_LICENSEE      "licensee %i"
+#define EFFECT_SET_BPM       "set_bpm %f"
+#define EFFECT_SET_BPB       "set_bpb %f"
+#define MONITOR_ADDR_SET     "monitor %s %i %i"
+#define MONITOR_OUTPUT       "monitor_output %i %s"
+#define MONITOR_MIDI_PROGRAM "monitor_midi_program %i %i"
+#define MIDI_LEARN           "midi_learn %i %s %f %f"
+#define MIDI_MAP             "midi_map %i %s %i %i %f %f"
+#define MIDI_UNMAP           "midi_unmap %i %s"
+#define CC_MAP               "cc_map %i %s %i %i %s %f %f %f %i %i %s %i ..."
+#define CC_VALUE_SET         "cc_value_set %i %s %f"
+#define CC_UNMAP             "cc_unmap %i %s"
+#define CV_MAP               "cv_map %i %s %s %f %f %s"
+#define CV_UNMAP             "cv_unmap %i %s"
+#define HMI_MAP              "hmi_map %i %s %i %i %i %i %i %s %f %f %i"
+#define HMI_UNMAP            "hmi_unmap %i %s"
+#define CPU_LOAD             "cpu_load"
+#define LOAD_COMMANDS        "load %s"
+#define SAVE_COMMANDS        "save %s"
+#define BUNDLE_ADD           "bundle_add %s"
+#define BUNDLE_REMOVE        "bundle_remove %s %s"
+#define STATE_LOAD           "state_load %s"
+#define STATE_SAVE           "state_save %s"
+#define STATE_TMPDIR         "state_tmpdir %s"
+#define FEATURE_ENABLE       "feature_enable %s %i"
+#define TRANSPORT            "transport %i %f %f"
+#define TRANSPORT_SYNC       "transport_sync %s"
+#define SHOW_EXTERNAL_UI     "show_external_ui %i"
+#define OUTPUT_DATA_READY    "output_data_ready"
+#define TRACK_INFO           "track_info %i %s %s ..."
+#define REMOTE_PAGES         "remote_pages %i"
+#define REMOTE_PAGE_GET      "remote_page_get %i %i"
+#define PARAM_INFO           "param_info %i %s"
+#define HELP                 "help"
+#define QUIT                 "quit"
 
-// protocol_parse() errors, answered with protocol_error_message()
-#define PROTOCOL_NOT_FOUND          (-1)
-#define PROTOCOL_MANY_ARGUMENTS     (-2)
-#define PROTOCOL_FEW_ARGUMENTS      (-3)
-#define PROTOCOL_INVALID_ARGUMENT   (-4)
+/* Feedback messages definition */
+#define OUTPUT_SET           "output_set %i %s %f"
+#define REMOTE_PAGES_CHANGED "remote_pages_changed %i"
 
 
 /*
@@ -68,14 +115,6 @@
 *           DATA TYPES
 ************************************************************************************************************************
 */
-
-// This struct is used on callbacks argument
-typedef struct PROTO_T {
-    char **list;
-    uint32_t list_count;
-    char *response;
-    uint32_t response_size;
-} proto_t;
 
 
 /*
@@ -97,16 +136,6 @@ typedef struct PROTO_T {
 *           FUNCTION PROTOTYPES
 ************************************************************************************************************************
 */
-
-void protocol_parse(msg_t *msg);
-/* 0, or -1 when the table already holds PROTOCOL_MAX_COMMANDS commands: the command is not registered, and stderr
- * says which */
-int protocol_add_command(const char *command, void (*callback)(proto_t *proto));
-void protocol_response(const char *response, proto_t *proto);
-void protocol_response_int(int resp, proto_t *proto);
-void protocol_remove_commands(void);
-void protocol_verbose(int verbose);
-const char *protocol_error_message(int code);
 
 
 /*

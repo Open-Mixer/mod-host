@@ -33,10 +33,10 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "host-dispatch.h"
-#include "host-errors.h"
-#include "mod-host.h"
-#include "socket.h"
+#include <mod-host/dispatch.h>
+#include <mod-host/errors.h>
+#include <mod-host/commands.h>
+#include <mod-host/socket.h>
 
 
 /*

@@ -22,9 +22,8 @@
 ************************************************************************************************************************
 */
 
-#ifndef HOST_SCENARIO_H
-#define HOST_SCENARIO_H
-
+#ifndef MOD_HOST_SOCKET_H
+#define MOD_HOST_SOCKET_H
 
 /*
 ************************************************************************************************************************
@@ -32,8 +31,14 @@
 ************************************************************************************************************************
 */
 
-#include <stddef.h>
-#include "host-backend.h"
+#include "utils.h"       // just for get the msg_t struct
+
+
+/*
+************************************************************************************************************************
+*           DO NOT CHANGE THESE DEFINES
+************************************************************************************************************************
+*/
 
 
 /*
@@ -42,11 +47,8 @@
 ************************************************************************************************************************
 */
 
-#define HOST_SCENARIO_MAX_LINES     128
-#define HOST_SCENARIO_MAX_VARS      16
-#define HOST_SCENARIO_MAX_ABSENT    16
-#define HOST_SCENARIO_REPLY_SIZE    256
-
+// longest command accepted on the socket, NUL included; a longer one closes the connection
+#define SOCKET_MSG_MAX_SIZE     (16 * 1024 * 1024)
 
 /*
 ************************************************************************************************************************
@@ -54,33 +56,19 @@
 ************************************************************************************************************************
 */
 
-/* One $NAME the scenario file refers to and its value for the host under test. */
-typedef struct HOST_SCENARIO_VAR_T {
-    const char *name;
-    const char *value;
-} host_scenario_var_t;
 
-/* One line of the file after substitution: the command, the '|'-separated replies accepted, and the
-   verb whose absence (an earlier "resp -902") skips the line, or NULL. */
-typedef struct HOST_SCENARIO_T {
-    char *command;
-    char *reply;
-    char *guard;
-} host_scenario_t;
+/*
+************************************************************************************************************************
+*           GLOBAL VARIABLES
+************************************************************************************************************************
+*/
 
-typedef struct HOST_SCENARIO_LIST_T {
-    host_scenario_t lines[HOST_SCENARIO_MAX_LINES];
-    int count;
-} host_scenario_list_t;
 
-/* Sends one command and stores its NUL-terminated reply. Returns 0, or -1 when the host went away. */
-typedef int (*host_scenario_exchange_t)(void *ctx, const char *command, char *reply, size_t size);
-
-/* A backend in this process driven through the protocol parser over a socketpair. */
-typedef struct HOST_SCENARIO_DIRECT_T {
-    int fd[2];
-    const host_backend_t *backend;
-} host_scenario_direct_t;
+/*
+************************************************************************************************************************
+*           MACRO'S
+************************************************************************************************************************
+*/
 
 
 /*
@@ -89,21 +77,25 @@ typedef struct HOST_SCENARIO_DIRECT_T {
 ************************************************************************************************************************
 */
 
-int host_scenario_load(const char *path, const host_scenario_var_t *vars, int var_count, host_scenario_list_t *list);
-void host_scenario_free(host_scenario_list_t *list);
+// the address the next socket_start binds both ports to, a dotted IPv4 address; until this is called, the loopback
+// address, so only this machine reaches the ports. "0.0.0.0" is every address of the machine. A controller is not
+// authenticated: widen this only on a network whose hosts are trusted. Answers -1, the setting unchanged, for anything else
+int socket_set_bind_address(const char *address);
+int socket_start(int socket_port, int feedback_port, int buffer_size);
+void socket_finish(void);
+void socket_set_receive_cb(void (*receive_cb)(msg_t *msg));
+void socket_set_idle_cb(void (*idle_cb)(void));
+void socket_set_idle_interval(int interval_ms);
+int socket_send(int destination, const char *buffer, int size);
+int socket_send_feedback(const char *buffer);
+void socket_run(int exit_on_failure);
 
-/* Runs every line, printing one line per exchange. Returns the number of failures, or -1 when the exchange
-   broke. When 'table' is given, a "resp -902" from a verb the table serves, or any other reply from a verb it
-   leaves NULL, is a failure too. */
-int host_scenario_run(const host_scenario_list_t *list, host_scenario_exchange_t exchange, void *ctx,
-                      const host_backend_t *table);
 
-int host_scenario_socket_open(const char *host, int port);
-int host_scenario_socket_exchange(void *ctx, const char *command, char *reply, size_t size);
-
-int host_scenario_direct_open(host_scenario_direct_t *direct, const host_backend_t *backend);
-int host_scenario_direct_exchange(void *ctx, const char *command, char *reply, size_t size);
-void host_scenario_direct_close(host_scenario_direct_t *direct);
+/*
+************************************************************************************************************************
+*           CONFIGURATION ERRORS
+************************************************************************************************************************
+*/
 
 
 /*

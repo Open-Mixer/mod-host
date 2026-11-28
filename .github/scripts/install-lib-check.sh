@@ -30,8 +30,8 @@ libs=$(pkg-config --libs mod-host-protocol)
     || fail "the scenarios variable does not name the installed corpus"
 
 # every installed header stands alone, and every header the build lists is installed
-for h in src/host-backend.h src/host-dispatch.h src/host-errors.h src/mod-host.h src/host-scenario.h \
-         src/protocol.h src/socket.h src/utils.h; do
+for h in include/mod-host/backend.h include/mod-host/dispatch.h include/mod-host/errors.h include/mod-host/commands.h include/mod-host/scenario.h \
+         include/mod-host/protocol.h include/mod-host/socket.h include/mod-host/utils.h; do
     [ -f "$prefix/include/mod-host/${h#src/}" ] || fail "${h#src/} is not installed"
 done
 for h in "$prefix"/include/mod-host/*.h; do

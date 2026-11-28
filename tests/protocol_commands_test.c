@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "../src/protocol.h"
+#include <mod-host/protocol.h>
 
 static void callback(proto_t *proto)
 {

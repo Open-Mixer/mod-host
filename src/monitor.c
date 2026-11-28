@@ -40,7 +40,7 @@ typedef int SOCKET;
 #endif
 
 #include "monitor.h"
-#include "utils.h"
+#include <mod-host/utils.h>
 
 
 /*

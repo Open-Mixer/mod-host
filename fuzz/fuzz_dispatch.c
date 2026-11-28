@@ -6,9 +6,9 @@
    its LeakSanitizer reports one at exit. */
 #include "fuzz.h"
 #include <stdio.h>
-#include "../src/host-backend.h"
-#include "../src/host-dispatch.h"
-#include "../src/host-errors.h"
+#include <mod-host/backend.h>
+#include <mod-host/dispatch.h>
+#include <mod-host/errors.h>
 
 static unsigned g_salt;
 
