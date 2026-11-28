@@ -2,7 +2,7 @@ name: release
 
 # A version tag v<version>, where <version> is the upstream part of the
 # debian/changelog version and the Version of packaging/mod-host.spec, builds
-# the DEBs for amd64 and arm64 on Debian bookworm (Raspberry Pi OS) and trixie
+# the DEBs for amd64 and arm64 on Debian trixie (Raspberry Pi OS)
 # and the RPMs for x86_64 and aarch64 on Fedora, each on a runner of its own
 # architecture, from this tree, and attaches them to the GitHub release of the
 # tag. A manual run builds the same packages as artifacts and releases nothing.
@@ -30,7 +30,7 @@ jobs:
       fail-fast: false
       matrix:
         arch: [amd64, arm64]
-        suite: [bookworm, trixie]
+        suite: [trixie]
     runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
     container: debian:${{ matrix.suite }}
     timeout-minutes: 30

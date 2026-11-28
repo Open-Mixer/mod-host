@@ -30,7 +30,7 @@ This repository is a fork of [mod-audio/mod-host](https://github.com/mod-audio/m
 
 Packages, both built from this branch at one version:
 
-- Debian (bookworm, which Raspberry Pi OS uses, and trixie; amd64 and arm64): `debian/` builds `mod-host`,
+- Debian (trixie, which Raspberry Pi OS uses; amd64 and arm64): `debian/` builds `mod-host`,
   `libmod-host-protocol0` and `libmod-host-protocol-dev`, named `<package>_<version>_<distro>_<arch>.deb`.
 - RPM (Fedora): `packaging/mod-host.spec` builds `mod-host`, `mod-host-protocol` and `mod-host-protocol-devel`.
 
