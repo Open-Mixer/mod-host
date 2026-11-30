@@ -30,7 +30,7 @@
 #include <string.h>
 #include <unistd.h>
 
-#include "../src/host-scenario.h"
+#include <mod-host/scenario.h>
 
 int main(int argc, char **argv)
 {

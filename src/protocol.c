@@ -29,8 +29,8 @@
 #include <unistd.h>
 #endif
 
-#include "protocol.h"
-#include "utils.h"
+#include <mod-host/protocol.h>
+#include <mod-host/utils.h>
 
 
 /*

@@ -19,7 +19,7 @@ SHAREDIR = $(PREFIX)/share
 MANDIR = $(SHAREDIR)/man/man1/
 
 # default compiler and linker flags
-CFLAGS += -O3 -Wall -Wextra -c -std=gnu99 -fPIC -D_GNU_SOURCE -pthread
+CFLAGS += -Iinclude -O3 -Wall -Wextra -c -std=gnu99 -fPIC -D_GNU_SOURCE -pthread
 CFLAGS += -Wno-deprecated-declarations
 CFLAGS += -Werror=implicit-function-declaration -Werror=return-type
 
@@ -205,8 +205,8 @@ PROTOCOL_DEVLINK = libmod-host-protocol.so
 PROTOCOL_SONAME = $(PROTOCOL_DEVLINK).$(PROTOCOL_SOVERSION)
 PROTOCOL_LIB = $(PROTOCOL_DEVLINK).$(PROTOCOL_VERSION)
 PROTOCOL_LIB_OBJ = $(PROTOCOL_OBJ:.o=.lib.o)
-PROTOCOL_HDR = $(SRC_DIR)/host-backend.h $(SRC_DIR)/host-dispatch.h $(SRC_DIR)/host-errors.h $(SRC_DIR)/mod-host.h \
-               $(SRC_DIR)/host-scenario.h $(SRC_DIR)/protocol.h $(SRC_DIR)/socket.h $(SRC_DIR)/utils.h
+PROTOCOL_HDR = include/mod-host/backend.h include/mod-host/dispatch.h include/mod-host/errors.h include/mod-host/commands.h \
+               include/mod-host/scenario.h include/mod-host/protocol.h include/mod-host/socket.h include/mod-host/utils.h
 PROTOCOL_PC_LIBDIR = $(patsubst $(PREFIX)/%,$${prefix}/%,$(LIBDIR))
 PROTOCOL_PC_INCLUDEDIR = $(patsubst $(PREFIX)/%,$${prefix}/%,$(INCLUDEDIR))
 PROTOCOL_PC_SHAREDIR = $(patsubst $(PREFIX)/%,$${prefix}/%,$(SHAREDIR))

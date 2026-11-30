@@ -8,7 +8,7 @@
 mod-host is an LV2 plugin host for JACK. It runs as a daemon (`src/mod-host.c`), or inside a JACK server
 as an internal client (`jack_initialize()` in the same file), and is driven by text commands over TCP.
 
-- **Command port:** TCP, default 5555 (`SOCKET_DEFAULT_PORT`, `src/mod-host.h`), `-p` to change it.
+- **Command port:** TCP, default 5555 (`SOCKET_DEFAULT_PORT`, `include/mod-host/commands.h`), `-p` to change it.
 - **Feedback port:** off by default for the daemon (`-f` turns it on); the internal client opens it at
   command port + 1. The daemon only writes to it; `socket_run()` never reads from it.
 - **Bind address:** loopback. `g_bind_address = INADDR_LOOPBACK` in `src/socket.c`. `-b <IPv4>` or
@@ -58,7 +58,7 @@ power to the network. Plugins are trusted native code running in the same proces
 
 - **Framing** (`socket_run()`, `src/socket.c`): commands end with a NUL byte. The receive buffer starts
   at 1024 bytes (`SOCKET_MSG_BUFFER_SIZE`) and doubles as needed; a command reaching 16 MiB
-  (`SOCKET_MSG_MAX_SIZE`, `src/socket.h`) closes the connection. An unterminated last command is run when
+  (`SOCKET_MSG_MAX_SIZE`, `include/mod-host/socket.h`) closes the connection. An unterminated last command is run when
   the client disconnects. `SO_REUSEADDR` only, never `SO_REUSEPORT`, so a second daemon cannot listen on
   the same port (`tests/bind-test.c`, `tests/bind-sabotage.sh`).
 - **Parsing** (`protocol_parse()`, `src/protocol.c`; `strarr_split()`, `src/utils.c`): splits on spaces,
@@ -78,7 +78,7 @@ power to the network. Plugins are trusted native code running in the same proces
   (`tests/state-paths-test.c`). A symbolic link a plugin made inside its own directory is still followed.
 - **Fixed PID file:** without `-n`/`-v`/`-i` the parent writes `/tmp/mod-host.pid` with `fopen("w")`
   (`PID_FILE`, `src/mod-host.c`), a predictable name in a shared directory.
-- **Replies:** `resp <n>`, where a negative `n` is an error from `src/host-errors.h`: instance errors
+- **Replies:** `resp <n>`, where a negative `n` is an error from `include/mod-host/errors.h`: instance errors
   -1..-4 (invalid, already exists, does not exist, unlicensed), plugin/LV2 errors -101..-105 (URI,
   instantiation, parameter symbol, preset URI, state), JACK errors -201..-207, assignment errors
   -301..-305, unavailable features -401..-404, -901 memory allocation, -902 invalid operation (also the

@@ -31,7 +31,7 @@
 #include <jack/jack.h>
 
 #include "monitor-client.h"
-#include "../utils.h"
+#include <mod-host/utils.h>
 #include "../dsp/compressor_core.h"
 
 /*

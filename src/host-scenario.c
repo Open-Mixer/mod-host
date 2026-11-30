@@ -36,12 +36,12 @@
 #include <netinet/in.h>
 #include <arpa/inet.h>
 
-#include "host-scenario.h"
-#include "host-dispatch.h"
-#include "host-errors.h"
-#include "protocol.h"
-#include "socket.h"
-#include "utils.h"
+#include <mod-host/scenario.h>
+#include <mod-host/dispatch.h>
+#include <mod-host/errors.h>
+#include <mod-host/protocol.h>
+#include <mod-host/socket.h>
+#include <mod-host/utils.h>
 
 
 /*

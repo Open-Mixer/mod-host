@@ -7,8 +7,8 @@
 #include <string.h>
 #include <unistd.h>
 
-#include "../src/utils.h"
-#include "../src/protocol.h"
+#include <mod-host/utils.h>
+#include <mod-host/protocol.h>
 
 #define FUZZ_MAX_INPUT 4096
 
