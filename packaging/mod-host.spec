@@ -2,7 +2,7 @@
 # same version. The fork carries the upstream pull requests as commits (README.md); no patch is applied here.
 Name: mod-host
 Version: 0.10.11
-Release: 1%{?dist}
+Release: %{?omx_build}%{!?omx_build:1}%{?dist}
 License: GPL-3.0-or-later
 Summary: LV2 host for JACK, controllable over a socket or the command line
 URL: https://github.com/FreeMixer/mod-host
