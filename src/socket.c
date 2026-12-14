@@ -39,7 +39,7 @@
 typedef int SOCKET;
 #endif
 
-#include "socket.h"
+#include <mod-host/socket.h>
 
 
 /*

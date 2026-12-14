@@ -22,8 +22,8 @@
 ************************************************************************************************************************
 */
 
-#ifndef HOST_BACKEND_H
-#define HOST_BACKEND_H
+#ifndef MOD_HOST_BACKEND_H
+#define MOD_HOST_BACKEND_H
 
 
 /*

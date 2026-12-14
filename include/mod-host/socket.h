@@ -22,9 +22,8 @@
 ************************************************************************************************************************
 */
 
-#ifndef PROTOCOL_H
-#define PROTOCOL_H
-
+#ifndef MOD_HOST_SOCKET_H
+#define MOD_HOST_SOCKET_H
 
 /*
 ************************************************************************************************************************
@@ -32,8 +31,8 @@
 ************************************************************************************************************************
 */
 
-#include "utils.h"
-#include "socket.h"
+#include <mod-host/utils.h>       // just for get the msg_t struct
+
 
 /*
 ************************************************************************************************************************
@@ -48,34 +47,14 @@
 ************************************************************************************************************************
 */
 
-#define PROTOCOL_MAX_COMMANDS       128
-
-// error messages configuration
-#define MESSAGE_COMMAND_NOT_FOUND   "not found"
-#define MESSAGE_MANY_ARGUMENTS      "many arguments"
-#define MESSAGE_FEW_ARGUMENTS       "few arguments"
-#define MESSAGE_INVALID_ARGUMENT    "invalid argument"
-
-// protocol_parse() errors, answered with protocol_error_message()
-#define PROTOCOL_NOT_FOUND          (-1)
-#define PROTOCOL_MANY_ARGUMENTS     (-2)
-#define PROTOCOL_FEW_ARGUMENTS      (-3)
-#define PROTOCOL_INVALID_ARGUMENT   (-4)
-
+// longest command accepted on the socket, NUL included; a longer one closes the connection
+#define SOCKET_MSG_MAX_SIZE     (16 * 1024 * 1024)
 
 /*
 ************************************************************************************************************************
 *           DATA TYPES
 ************************************************************************************************************************
 */
-
-// This struct is used on callbacks argument
-typedef struct PROTO_T {
-    char **list;
-    uint32_t list_count;
-    char *response;
-    uint32_t response_size;
-} proto_t;
 
 
 /*
@@ -98,15 +77,18 @@ typedef struct PROTO_T {
 ************************************************************************************************************************
 */
 
-void protocol_parse(msg_t *msg);
-/* 0, or -1 when the table already holds PROTOCOL_MAX_COMMANDS commands: the command is not registered, and stderr
- * says which */
-int protocol_add_command(const char *command, void (*callback)(proto_t *proto));
-void protocol_response(const char *response, proto_t *proto);
-void protocol_response_int(int resp, proto_t *proto);
-void protocol_remove_commands(void);
-void protocol_verbose(int verbose);
-const char *protocol_error_message(int code);
+// the address the next socket_start binds both ports to, a dotted IPv4 address; until this is called, the loopback
+// address, so only this machine reaches the ports. "0.0.0.0" is every address of the machine. A controller is not
+// authenticated: widen this only on a network whose hosts are trusted. Answers -1, the setting unchanged, for anything else
+int socket_set_bind_address(const char *address);
+int socket_start(int socket_port, int feedback_port, int buffer_size);
+void socket_finish(void);
+void socket_set_receive_cb(void (*receive_cb)(msg_t *msg));
+void socket_set_idle_cb(void (*idle_cb)(void));
+void socket_set_idle_interval(int interval_ms);
+int socket_send(int destination, const char *buffer, int size);
+int socket_send_feedback(const char *buffer);
+void socket_run(int exit_on_failure);
 
 
 /*

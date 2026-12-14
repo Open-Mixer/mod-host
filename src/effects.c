@@ -109,7 +109,7 @@ typedef unsigned int uint;
 #include <hylia.h>
 #endif
 
-#include "mod-host.h"
+#include <mod-host/commands.h>
 #ifdef __MOD_DEVICES__
 #include "sys_host.h"
 #include "dsp/gate_core.h"
@@ -161,7 +161,7 @@ typedef struct {
 /* Local */
 #include "effects.h"
 #include "monitor.h"
-#include "socket.h"
+#include <mod-host/socket.h>
 #include "uridmap.h"
 #include "lv2_evbuf.h"
 #include "worker.h"

@@ -35,7 +35,7 @@
 
 #include "completer.h"
 #include "effects.h"
-#include "utils.h"
+#include <mod-host/utils.h>
 
 // entire code on this file can be disabled with this macro
 #ifndef SKIP_READLINE

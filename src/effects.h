@@ -39,8 +39,8 @@
 ************************************************************************************************************************
 */
 
-#include "host-errors.h"
-#include "host-dispatch.h"
+#include <mod-host/errors.h>
+#include <mod-host/dispatch.h>
 
 /* Log definitions */
 typedef enum {

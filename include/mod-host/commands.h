@@ -22,16 +22,15 @@
 ************************************************************************************************************************
 */
 
-#ifndef SOCKET_H
-#define SOCKET_H
+#ifndef  MOD_HOST_COMMANDS_H
+#define  MOD_HOST_COMMANDS_H
+
 
 /*
 ************************************************************************************************************************
 *           INCLUDE FILES
 ************************************************************************************************************************
 */
-
-#include "utils.h"       // just for get the msg_t struct
 
 
 /*
@@ -47,8 +46,69 @@
 ************************************************************************************************************************
 */
 
-// longest command accepted on the socket, NUL included; a longer one closes the connection
-#define SOCKET_MSG_MAX_SIZE     (16 * 1024 * 1024)
+/* Socket definitions */
+#define SOCKET_DEFAULT_PORT     5555
+#define SOCKET_MSG_BUFFER_SIZE  1024
+
+/* Protocol commands definition */
+/* The trailing "..." makes the client-name argument OPTIONAL: a 3-token "add <uri> <id>"
+   still matches (protocol_parse() treats a shorter-than-template message ending exactly
+   where "..." starts as satisfied), so a caller that never sends a 4th token is unaffected.
+   A caller that does send one gets it forwarded to effects_add() as the requested JACK
+   client name. */
+#define EFFECT_ADD           "add %s %i ..."
+#define EFFECT_REMOVE        "remove %i"
+#define EFFECT_PRESET_LOAD   "preset_load %i %s"
+#define EFFECT_PRESET_SAVE   "preset_save %i %s %s %s"
+#define EFFECT_PRESET_SHOW   "preset_show %s"
+#define EFFECT_CONNECT       "connect %s %s"
+#define EFFECT_DISCONNECT    "disconnect %s %s"
+#define EFFECT_BYPASS        "bypass %i %i"
+#define EFFECT_PARAM_SET     "param_set %i %s %s"
+#define EFFECT_PARAM_GET     "param_get %i %s"
+#define EFFECT_PARAM_MON     "param_monitor %i %s %s %f"
+#define EFFECT_PATCH_GET     "patch_get %i %s"
+#define EFFECT_PATCH_SET     "patch_set %i %s %s"
+#define EFFECT_LICENSEE      "licensee %i"
+#define EFFECT_SET_BPM       "set_bpm %f"
+#define EFFECT_SET_BPB       "set_bpb %f"
+#define MONITOR_ADDR_SET     "monitor %s %i %i"
+#define MONITOR_OUTPUT       "monitor_output %i %s"
+#define MONITOR_MIDI_PROGRAM "monitor_midi_program %i %i"
+#define MIDI_LEARN           "midi_learn %i %s %f %f"
+#define MIDI_MAP             "midi_map %i %s %i %i %f %f"
+#define MIDI_UNMAP           "midi_unmap %i %s"
+#define CC_MAP               "cc_map %i %s %i %i %s %f %f %f %i %i %s %i ..."
+#define CC_VALUE_SET         "cc_value_set %i %s %f"
+#define CC_UNMAP             "cc_unmap %i %s"
+#define CV_MAP               "cv_map %i %s %s %f %f %s"
+#define CV_UNMAP             "cv_unmap %i %s"
+#define HMI_MAP              "hmi_map %i %s %i %i %i %i %i %s %f %f %i"
+#define HMI_UNMAP            "hmi_unmap %i %s"
+#define CPU_LOAD             "cpu_load"
+#define LOAD_COMMANDS        "load %s"
+#define SAVE_COMMANDS        "save %s"
+#define BUNDLE_ADD           "bundle_add %s"
+#define BUNDLE_REMOVE        "bundle_remove %s %s"
+#define STATE_LOAD           "state_load %s"
+#define STATE_SAVE           "state_save %s"
+#define STATE_TMPDIR         "state_tmpdir %s"
+#define FEATURE_ENABLE       "feature_enable %s %i"
+#define TRANSPORT            "transport %i %f %f"
+#define TRANSPORT_SYNC       "transport_sync %s"
+#define SHOW_EXTERNAL_UI     "show_external_ui %i"
+#define OUTPUT_DATA_READY    "output_data_ready"
+#define TRACK_INFO           "track_info %i %s %s ..."
+#define REMOTE_PAGES         "remote_pages %i"
+#define REMOTE_PAGE_GET      "remote_page_get %i %i"
+#define PARAM_INFO           "param_info %i %s"
+#define HELP                 "help"
+#define QUIT                 "quit"
+
+/* Feedback messages definition */
+#define OUTPUT_SET           "output_set %i %s %f"
+#define REMOTE_PAGES_CHANGED "remote_pages_changed %i"
+
 
 /*
 ************************************************************************************************************************
@@ -76,19 +136,6 @@
 *           FUNCTION PROTOTYPES
 ************************************************************************************************************************
 */
-
-// the address the next socket_start binds both ports to, a dotted IPv4 address; until this is called, the loopback
-// address, so only this machine reaches the ports. "0.0.0.0" is every address of the machine. A controller is not
-// authenticated: widen this only on a network whose hosts are trusted. Answers -1, the setting unchanged, for anything else
-int socket_set_bind_address(const char *address);
-int socket_start(int socket_port, int feedback_port, int buffer_size);
-void socket_finish(void);
-void socket_set_receive_cb(void (*receive_cb)(msg_t *msg));
-void socket_set_idle_cb(void (*idle_cb)(void));
-void socket_set_idle_interval(int interval_ms);
-int socket_send(int destination, const char *buffer, int size);
-int socket_send_feedback(const char *buffer);
-void socket_run(int exit_on_failure);
 
 
 /*
