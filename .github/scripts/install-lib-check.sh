@@ -32,19 +32,19 @@ libs=$(pkg-config --libs mod-host-protocol)
 # every installed header stands alone, and every header the build lists is installed
 for h in include/mod-host/backend.h include/mod-host/dispatch.h include/mod-host/errors.h include/mod-host/commands.h include/mod-host/scenario.h \
          include/mod-host/protocol.h include/mod-host/socket.h include/mod-host/utils.h; do
-    [ -f "$prefix/include/mod-host/${h#src/}" ] || fail "${h#src/} is not installed"
+    [ -f "$prefix/include/mod-host/${h#include/mod-host/}" ] || fail "${h#include/mod-host/} is not installed"
 done
 for h in "$prefix"/include/mod-host/*.h; do
-    printf '#include <%s>\nint main(void) { return 0; }\n' "$(basename "$h")" > "$work/one.c"
+    printf '#include <mod-host/%s>\nint main(void) { return 0; }\n' "$(basename "$h")" > "$work/one.c"
     # shellcheck disable=SC2086
     $CC -std=gnu99 -Wall -Wextra -Werror $cflags -fsyntax-only "$work/one.c" || fail "$(basename "$h") does not compile alone"
 done
 
 # a consumer built from pkg-config alone links the library and runs from it
 cat > "$work/consumer.c" <<'C'
-#include <plugin-hostd-protocol/socket.h>
-#include <plugin-hostd-protocol/commands.h>
-#include <plugin-hostd-protocol/dispatch.h>
+#include <mod-host/socket.h>
+#include <mod-host/protocol.h>
+#include <mod-host/dispatch.h>
 #include <stdio.h>
 #include <string.h>
 static void quit(proto_t *proto) { protocol_response_int(0, proto); }
