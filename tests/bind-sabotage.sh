@@ -16,11 +16,11 @@ sabotage() {
     what=$1 fixed=$2 mutant=$3
     rm -rf "$work/tree"
     mkdir -p "$work/tree"
-    cp -r src tests "$work/tree/"
+    cp -r include src tests "$work/tree/"
     grep -qF "$(printf '%s' "$fixed" | sed 's/\\//g')" "$work/tree/src/socket.c" || { echo "FAIL $what: the code is not in src/socket.c"; failed=1; return; }
     sed -i "s/$fixed/$mutant/" "$work/tree/src/socket.c"
     # shellcheck disable=SC2086
-    (cd "$work/tree/tests" && $cc $cflags -I../src -o ../bind-test bind-test.c -lpthread) \
+    (cd "$work/tree/tests" && $cc $cflags -I../src -I../include -o ../bind-test bind-test.c -lpthread) \
         || { echo "FAIL $what: the sabotaged tree does not build"; failed=1; return; }
     if (cd "$work/tree" && ./bind-test) >"$work/log" 2>&1; then
         echo "FAIL $what: bind-test passes"

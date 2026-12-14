@@ -22,8 +22,8 @@
 ************************************************************************************************************************
 */
 
-#ifndef HOST_SCENARIO_H
-#define HOST_SCENARIO_H
+#ifndef MOD_HOST_SCENARIO_H
+#define MOD_HOST_SCENARIO_H
 
 
 /*
@@ -33,7 +33,7 @@
 */
 
 #include <stddef.h>
-#include "host-backend.h"
+#include <mod-host/backend.h>
 
 
 /*

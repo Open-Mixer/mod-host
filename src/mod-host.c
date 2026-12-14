@@ -58,11 +58,11 @@
 #define lilv_free(x) free(x)
 #endif
 
-#include "mod-host.h"
+#include <mod-host/commands.h>
 #include "effects.h"
-#include "host-dispatch.h"
-#include "socket.h"
-#include "protocol.h"
+#include <mod-host/dispatch.h>
+#include <mod-host/socket.h>
+#include <mod-host/protocol.h>
 #include "completer.h"
 #include "monitor.h"
 #include "info.h"

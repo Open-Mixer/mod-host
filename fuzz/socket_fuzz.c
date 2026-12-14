@@ -3,7 +3,7 @@
    touches no descriptor. The shipped library does not contain this file. */
 #include <string.h>
 
-#include "../src/socket.h"
+#include <mod-host/socket.h>
 #include "fuzz.h"
 
 char fuzz_reply[FUZZ_REPLY_MAX];

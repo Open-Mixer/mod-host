@@ -22,8 +22,8 @@
 ************************************************************************************************************************
 */
 
-#ifndef HOST_ERRORS_H
-#define HOST_ERRORS_H
+#ifndef MOD_HOST_ERRORS_H
+#define MOD_HOST_ERRORS_H
 
 
 /*

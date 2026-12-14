@@ -30,7 +30,7 @@ endif
 LIBS = -ljack -ldl `pkg-config --libs lilv-0` -lreadline -lpthread
 
 # additional include paths
-INCS = -I/usr/include/lilv-0 -I../src
+INCS = -I/usr/include/lilv-0 -I../src -I../include
 
 # control chain support
 ifeq ($(shell pkg-config --exists cc_client && echo true), true)
@@ -61,14 +61,14 @@ rtmempool-test: rtmempool-test.c ../src/rtmempool/*
 rtmempool-run: rtmempool-test
 	valgrind --leak-check=full --show-reachable=yes ./$<
 
-socket-test: socket-test.c ../src/socket.c ../src/socket.h
-	$(CC) $< -std=gnu99 -D_GNU_SOURCE -O1 -g -Wall -Wextra -fsanitize=address -fno-omit-frame-pointer -I../src -lpthread -o $@
+socket-test: socket-test.c ../src/socket.c ../include/mod-host/socket.h
+	$(CC) $< -std=gnu99 -D_GNU_SOURCE -O1 -g -Wall -Wextra -fsanitize=address -fno-omit-frame-pointer -I../src -I../include -lpthread -o $@
 
 socket-run: socket-test
 	./$<
 
-bind-test: bind-test.c ../src/socket.c ../src/socket.h
-	$(CC) $< -std=gnu99 -D_GNU_SOURCE -O1 -g -Wall -Wextra -fsanitize=address -fno-omit-frame-pointer -I../src -lpthread -o $@
+bind-test: bind-test.c ../src/socket.c ../include/mod-host/socket.h
+	$(CC) $< -std=gnu99 -D_GNU_SOURCE -O1 -g -Wall -Wextra -fsanitize=address -fno-omit-frame-pointer -I../src -I../include -lpthread -o $@
 
 bind-run: bind-test
 	./$<
@@ -77,15 +77,15 @@ bind-run: bind-test
 bind-sabotage:
 	cd .. && sh tests/bind-sabotage.sh "$(CC)" "-std=gnu99 -D_GNU_SOURCE -O1 -g -Wall -Wextra -fsanitize=address -fno-omit-frame-pointer"
 
-utils-test: utils-test.c ../src/utils.c ../src/utils.h
-	$(CC) $< -std=gnu99 -D_GNU_SOURCE -O1 -g -Wall -Wextra -fsanitize=address -fno-omit-frame-pointer -I../src -lm -o $@
+utils-test: utils-test.c ../src/utils.c ../include/mod-host/utils.h
+	$(CC) $< -std=gnu99 -D_GNU_SOURCE -O1 -g -Wall -Wextra -fsanitize=address -fno-omit-frame-pointer -I../src -I../include -lm -o $@
 
 utils-run: utils-test
 	./$<
 
 # a plugin's state paths stay inside its instance's directory: no ".." component, nothing absolute
-state-paths-test: state-paths-test.c ../src/state-paths.c ../src/state-paths.h ../src/utils.c ../src/utils.h
-	$(CC) $< -std=gnu99 -D_GNU_SOURCE -O1 -g -Wall -Wextra -fsanitize=address -fno-omit-frame-pointer -I../src -lm -o $@
+state-paths-test: state-paths-test.c ../src/state-paths.c ../src/state-paths.h ../src/utils.c ../include/mod-host/utils.h
+	$(CC) $< -std=gnu99 -D_GNU_SOURCE -O1 -g -Wall -Wextra -fsanitize=address -fno-omit-frame-pointer -I../src -I../include -lm -o $@
 
 state-paths-run: state-paths-test
 	./$<

@@ -29,11 +29,11 @@
 #include <sys/socket.h>
 #include <netinet/in.h>
 
-#include "../src/socket.h"
-#include "../src/protocol.h"
-#include "../src/host-dispatch.h"
-#include "../src/host-errors.h"
-#include "../src/host-scenario.h"
+#include <mod-host/socket.h>
+#include <mod-host/protocol.h>
+#include <mod-host/dispatch.h>
+#include <mod-host/errors.h>
+#include <mod-host/scenario.h>
 
 #define TEST_PORT_DEFAULT   15556
 #define TEST_BUFFER_SIZE    1024

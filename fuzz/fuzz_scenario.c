@@ -5,7 +5,7 @@
    there are more lines than the list holds). Only the `make fuzz` build checks for leaks: its LeakSanitizer
    reports one at exit. */
 #include "fuzz.h"
-#include "../src/host-scenario.h"
+#include <mod-host/scenario.h>
 #include <stdio.h>
 
 static const char g_path[] = "fuzz-scenario.txt";

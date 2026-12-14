@@ -22,8 +22,8 @@
 ************************************************************************************************************************
 */
 
-#ifndef HOST_DISPATCH_H
-#define HOST_DISPATCH_H
+#ifndef MOD_HOST_DISPATCH_H
+#define MOD_HOST_DISPATCH_H
 
 
 /*
@@ -32,8 +32,8 @@
 ************************************************************************************************************************
 */
 
-#include "protocol.h"
-#include "host-backend.h"
+#include <mod-host/protocol.h>
+#include <mod-host/backend.h>
 
 #include <stdint.h>
 
