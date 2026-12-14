@@ -16,7 +16,7 @@ sabotage() {
     what=$1 fixed=$2 mutant=$3
     rm -rf "$work/tree"
     mkdir -p "$work/tree"
-    cp -r src tests "$work/tree/"
+    cp -r include src tests "$work/tree/"
     grep -qF "$(printf '%s' "$fixed" | sed 's/\\//g')" "$work/tree/src/socket.c" || { echo "FAIL $what: the code is not in src/socket.c"; failed=1; return; }
     sed -i "s/$fixed/$mutant/" "$work/tree/src/socket.c"
     # shellcheck disable=SC2086
